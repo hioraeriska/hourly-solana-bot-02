@@ -30,20 +30,26 @@ let fillsSeen = 0;
 
 function ret(cl: number[], h: number): number {
   if (cl.length <= h) return 0;
-  return cl[cl.length - 1] / cl[cl.length - 1 - h] - 1;
+  const base = cl[cl.length - 1 - h];
+  if (!Number.isFinite(base) || base <= 0) return 0;
+  const r = cl[cl.length - 1] / base - 1;
+  return Number.isFinite(r) ? r : 0;
 }
 
 await runBars({
   onBatch(state, batch) {
     for (const f of batch.fills) if (f.status === 'filled') fillsSeen++;
     for (const b of batch.bars) {
+      const px = Number(b.c);
+      if (!Number.isFinite(px) || px <= 0) continue;
       const arr = hist.get(b.symbol) ?? [];
-      arr.push(Number(b.c));
+      arr.push(px);
       if (arr.length > 40) arr.shift();
       hist.set(b.symbol, arr);
     }
     if (state.warmingUp) return [];
     const equity = Number(state.equity);
+    if (!Number.isFinite(equity) || equity <= 0) return [];
     if (equity > peakEquity) peakEquity = equity;
     const drawdown = peakEquity > 0 ? 1 - equity / peakEquity : 0;
     const orders: unknown[] = [];
@@ -97,7 +103,7 @@ await runBars({
         if (slots <= 0) break;
         const room = Number(state.weightRoom(c.symbol));
         const amt = Math.min(equity * SIZE * sizeScale, cash * 0.98, room);
-        if (amt < 50_000_000) continue; // under $50, skip
+        if (!Number.isFinite(amt) || amt < 50_000_000) continue; // under $50, skip
         orders.push({
           side: 'buy', symbol: c.symbol,
           notional_quote_units: BigInt(Math.floor(amt)),
