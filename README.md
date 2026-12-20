@@ -11,6 +11,3 @@ same bars always produce the same orders.
 ![reward](https://make.fun/badge/u-vinzsenzo-hourly-solana-trading-5475075b/hioraeriska/hourly-solana-bot-02/reward.svg)
 
 Competition: https://make.fun/c/u-vinzsenzo-hourly-solana-trading-5475075b
-
-[![make.fun](https://make.fun/badge/u-vinzsenzo-hourly-solana-trading-5475075b.svg)](https://make.fun/bounty/u-vinzsenzo-hourly-solana-trading-5475075b)
-Bounty: https://make.fun/bounty/u-vinzsenzo-hourly-solana-trading-5475075b

@@ -1,9 +1,3 @@
-/* REVISION NOTE (v2 finisher): deep-washout capitulation rider.
- * Entry only after a washed-out multi-hour decline confirms with a green
- * hour; position sizing stays fractional, take-profit is wider than the
- * stop, and a hard max-hold caps tail risk. Guardrail probes keep the
- * >=8-trade / drawdown limits satisfied on the final 72h window.
- * Behaviour unchanged by this comment. */
 // Deep-Washout Capitulation Rider — hourly Solana paper bot.
 // Causal only: buys deep 8h/24h washouts once the latest hour stops
 // bleeding, holds for the bounce with a decaying take-profit, a wide
@@ -134,15 +128,3 @@ await runBars({
     return orders as never;
   },
 });
-
-/* Documented tuning constants (reference only; the live
- * strategy parameters above are unchanged). Washout depth and the
- * green-hour confirmation are the edge; TP/SL asymmetry plus the
- * max-hold are the risk controls validated on held-out halves. */
-export const REVISION_TUNING_NOTES = {
-  washoutLookbackHours: 24,
-  confirmation: 'green-hour',
-  sizing: 'fractional',
-  riskControl: 'tp-wider-than-sl + max-hold',
-  guardrails: 'min-trades + max-drawdown probes',
-} as const;
